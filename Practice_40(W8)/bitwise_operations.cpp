@@ -1,13 +1,13 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-bool print_on_and_off_bits(int n, int k){
+bool check_kth_bit(int n, int k){
     return((n>>k) & 1);
 }
 
 void print_on_and_off_bits(int n){
     for(int k=7; k>=0; k--){
-        if(print_on_and_off_bits(n, k))
+        if(check_kth_bit(n, k))
             cout << 1 << " ";
         else
             cout << 0 << " ";
@@ -15,10 +15,27 @@ void print_on_and_off_bits(int n){
     cout << endl;
 }
 
+int turn_on_kth_bit(int n, int k){
+    return (n | (1<<k));
+}
+
+int turn_off_kth_bit(int n, int k){
+    return (n & (~(1<<k)));
+}
+
+int toggle_kth_bit(int n, int k){
+    return (n ^ (1<<k));
+}
+
 int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
+    cout << check_kth_bit(45, 3) << endl;
     print_on_and_off_bits(45);
+    cout << turn_on_kth_bit(45, 4) << endl;
+    cout << turn_off_kth_bit(45, 3) << endl;
+    cout << toggle_kth_bit(45, 2) << endl;
+
     return 0;
 }
